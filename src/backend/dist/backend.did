@@ -1,0 +1,72 @@
+type _anon_class_13_1 = 
+ service {
+   addAdmin: (newAdmin: principal) -> ();
+   addInquiryNote: (id: InquiryId, note: text) -> (bool);
+   addProduct: (input: ProductInput) -> (ProductId);
+   deleteProduct: (id: ProductId) -> (bool);
+   getProduct: (id: ProductId) -> (opt Product) query;
+   isAdmin: ("principal": principal) -> (bool) query;
+   listAdmins: () -> (vec principal);
+   listInquiries: () -> (vec InquiryPublic);
+   listProducts: () -> (vec Product) query;
+   removeAdmin: (target: principal) -> ();
+   submitInquiry: (input: InquiryInput) -> (InquiryId);
+   updateInquiryStatus: (id: InquiryId, status: InquiryStatus) -> (bool);
+   updateProduct: (id: ProductId, input: ProductInput) -> (bool);
+ };
+type Timestamp = int;
+type ProductInput = 
+ record {
+   certifications: vec text;
+   color: text;
+   description: text;
+   materialComposition: text;
+   name: text;
+   temperatureRange: text;
+   useCases: vec text;
+   voltageRating: text;
+   width: text;
+ };
+type ProductId = nat;
+type Product = 
+ record {
+   certifications: vec text;
+   color: text;
+   description: text;
+   id: ProductId;
+   materialComposition: text;
+   name: text;
+   temperatureRange: text;
+   useCases: vec text;
+   voltageRating: text;
+   width: text;
+ };
+type InquiryStatus = 
+ variant {
+   contacted;
+   new;
+   quoteSent;
+   resolved;
+ };
+type InquiryPublic = 
+ record {
+   company: text;
+   email: text;
+   id: InquiryId;
+   internalNotes: text;
+   message: text;
+   name: text;
+   productInterest: text;
+   status: InquiryStatus;
+   timestamp: Timestamp;
+ };
+type InquiryInput = 
+ record {
+   company: text;
+   email: text;
+   message: text;
+   name: text;
+   productInterest: text;
+ };
+type InquiryId = nat;
+service : () -> _anon_class_13_1

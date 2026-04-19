@@ -1,0 +1,21 @@
+{
+  "overview": "Pollymoon is a professional B2B showcase website for a PVC electrical tape manufacturer. It features a product catalog with full technical specifications, a quote/inquiry request system, and an admin dashboard to manage submitted inquiries.",
+  "features": [
+    "Hero section with brand story and call-to-action",
+    "Product catalog with color, voltage rating, and temperature specs",
+    "Product detail pages with application guides",
+    "Contact & quote request form",
+    "Admin dashboard with Internet Identity login",
+    "Inquiry management with status tracking",
+    "Responsive design for all screen sizes"
+  ],
+  "category": "business",
+  "tags": [
+    "b2b",
+    "electrical",
+    "manufacturing",
+    "product-catalog",
+    "industrial"
+  ],
+  "last_updated": "2026-04-19T11:15:34.468Z"
+}
